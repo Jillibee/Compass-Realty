@@ -4280,8 +4280,8 @@ if (Array.isArray(rawImg)) {
                 plans: [{ file: 'Project-Teal-Popup-Pattern.png', label: 'Liv · official unit layout image' }],
                 renders: [
                     { file: 'Project-Teal-Studio-Enlarged.png', label: 'Studio · architect’s rendition' },
-                    { file: 'Project-Teal-1BR-Enlarged.png', label: 'One-Bedroom · architect’s rendition' },
-                    { file: 'Project-Teal-2BR-Enlarged-Updated.png', label: 'Two-Bedroom · architect’s rendition' }
+                    { url: 'assets/developer-covers/dev-109_liv_1br_official-interior.webp', label: 'Liv one-bedroom · developer interior visual' },
+                    { url: 'assets/developer-covers/dev-109_liv_2br_official-interior.webp', label: 'Liv two-bedroom · developer interior visual' }
                 ]
             },
             'DEV-110': {
@@ -4294,14 +4294,14 @@ if (Array.isArray(rawImg)) {
             'DEV-111': {
                 plans: [],
                 renders: [
-                    { url: 'https://rbgcms-alb-prod.ayalaland.com/content/uploads/images/1748334857613-7224966-s4y1v0m9fi9.png', label: 'Enara · Ayala Land Premier project visual' }
+                    { url: 'assets/developer-covers/dev-111_enara.webp', label: 'Enara · Ayala Land Premier project visual' }
                 ],
                 note: 'Contact Compass Realty for current lot releases and the matching phase plan.'
             },
             'DEV-112': {
                 plans: [],
                 renders: [
-                    { url: 'https://cdn.sanity.io/images/4f3ey4m9/production/9711a1c80d57dd61a2d944ae2ebbab7ddbbdace3-2000x1209.jpg?auto=format&crop=entropy&fit=crop&h=560&q=75&w=840', label: 'Ayala Land Quezon City residential overview visual' }
+                    { url: 'assets/developer-covers/dev-112_vertis-residences.webp', label: 'Vertis Residences · artist’s perspective' }
                 ],
                 note: 'The shown image is a Quezon City overview visual from Ayala Land. Contact Compass Realty for Vertis Residences plans and current availability.'
             },
@@ -4329,28 +4329,28 @@ if (Array.isArray(rawImg)) {
             'DEV-116': {
                 plans: [],
                 renders: [
-                    { url: 'https://e-rockwell.com/wp-content/uploads/2024/12/AERIAL-PHASE-2-min-scaled.jpg', label: 'The Samanean at Paradise Farms · official project image' }
+                    { url: 'assets/developer-covers/dev-116_the-samanean-at-paradise-farms.webp', label: 'The Samanean at Paradise Farms · official project image' }
                 ],
                 note: 'Confirm current lot availability, pricing, and handover details with Rockwell.'
             },
             'DEV-117': {
                 plans: [],
                 renders: [
-                    { url: 'https://e-rockwell.com/wp-content/uploads/2024/09/Amphitheater-1.jpg', label: 'Lauan Ridges · official community image' }
+                    { url: 'assets/developer-covers/dev-117_lauan-ridges-by-rockwell.webp', label: 'Lauan Ridges · official community image' }
                 ],
                 note: 'Confirm current lot availability, pricing, and handover details with Rockwell.'
             },
             'DEV-118': {
                 plans: [],
                 renders: [
-                    { url: 'https://e-rockwell.com/wp-content/uploads/2024/09/Homepage-1440x7531-1.png', label: 'Lincoln at IPI Center · official unit visual' }
+                    { url: 'assets/developer-covers/dev-118_lincoln-at-ipi-center.webp', label: 'Lincoln at IPI Center · official project visual' }
                 ],
                 note: 'Rockwell publishes an overall project price range. Contact Compass Realty to confirm the price and availability of a specific unit.'
             },
             'DEV-119': {
                 plans: [],
                 renders: [
-                    { url: 'https://assets.ortigas.com.ph/data/uploads/2020/02/Residences_at_The_Galleon_09_thumb.jpg', label: 'Residences at The Galleon · official project visual' }
+                    { url: 'assets/developer-covers/dev-119_residences-at-the-galleon.webp', label: 'Residences at The Galleon · official project visual' }
                 ],
                 note: 'Contact Compass Realty for current floor plans, prices, and unit availability.'
             },
@@ -4399,7 +4399,55 @@ if (Array.isArray(rawImg)) {
 
         };
 
-        developerProjects = developerProjects.map(project => arthalandCatalogOverrides[project.id] ? { ...project, ...arthalandCatalogOverrides[project.id] } : project);        let adminInquiries = [];
+        const verifiedDeveloperCovers = {
+            "DEV-102": "assets/developer-covers/dev-102_eluria.webp",
+            "DEV-104": "assets/developer-covers/dev-104_lucima.webp",
+            "DEV-111": "assets/developer-covers/dev-111_enara.webp",
+            "DEV-112": "assets/developer-covers/dev-112_vertis-residences.webp",
+            "DEV-116": "assets/developer-covers/dev-116_the-samanean-at-paradise-farms.webp",
+            "DEV-117": "assets/developer-covers/dev-117_lauan-ridges-by-rockwell.webp",
+            "DEV-118": "assets/developer-covers/dev-118_lincoln-at-ipi-center.webp",
+            "DEV-119": "assets/developer-covers/dev-119_residences-at-the-galleon.webp",
+            "DEV-127": "assets/developer-covers/dev-127_the-levels.webp",
+            "DEV-128": "assets/developer-covers/dev-128_parkway-corporate-center.webp",
+            "DEV-130": "assets/developer-covers/dev-130_the-observatory.webp",
+            "DEV-136": "assets/developer-covers/dev-136_shore-2-residences.webp",
+            "DEV-152": "assets/developer-covers/dev-152_cool-suites.webp",
+            "DEV-157": "assets/developer-covers/dev-157_south-2-residences.webp",
+            "DEV-180": "assets/developer-covers/dev-180_uptown-modern.webp",
+            "DEV-187": "assets/developer-covers/dev-187_nuliv-townvillas-at-acqua.webp",
+        };
+        const developerCoverCaptions = {
+            "DEV-197": "Representative model home",
+            "DEV-198": "Representative model home",
+            "DEV-204": "Representative model home",
+            "DEV-209": "Representative model home",
+            "DEV-210": "Representative model home",
+            "DEV-211": "Representative model home",
+            "DEV-171": "Representative model home",
+            "DEV-177": "Representative model home",
+            "DEV-185": "Representative model home",
+            "DEV-102": "Artist’s perspective",
+            "DEV-104": "Artist’s perspective",
+            "DEV-111": "Artist’s perspective",
+            "DEV-112": "Artist’s perspective",
+            "DEV-116": "Artist’s perspective",
+            "DEV-117": "Artist’s perspective",
+            "DEV-118": "Artist’s perspective",
+            "DEV-119": "Artist’s perspective",
+            "DEV-130": "Artist’s perspective",
+            "DEV-133": "Artist’s perspective",
+            "DEV-180": "Artist’s perspective",
+            "DEV-187": "Artist’s perspective",
+            "DEV-127": "Developer brochure cover",
+            "DEV-136": "Developer amenity visual",
+            "DEV-157": "Developer amenity visual",
+        };
+        developerProjects = developerProjects.map(original => {
+            const project = { ...original, ...(arthalandCatalogOverrides[original.id] || {}) };
+            return verifiedDeveloperCovers[project.id] ? { ...project, image: verifiedDeveloperCovers[project.id] } : project;
+        });
+        let adminInquiries = [];
         let adminEnlistments = [];
 
         // SELF-BOOTING APPLICATION CONTROLLER (Runs regardless of iframe readyState)
@@ -5861,7 +5909,7 @@ if (Array.isArray(rawImg)) {
             document.getElementById('modal-content-container').innerHTML = `
                 <div class="max-w-5xl mx-auto space-y-6">
                     <div class="relative h-56 sm:h-72 bg-neutral-900 overflow-hidden">
-                        <img src="${escapeHtml(resolveDriveImageUrl(proj.image))}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-cover">
+                        ${renderDeveloperCover(proj)}
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
                         <div class="absolute bottom-5 left-5 right-5 text-white"><span class="text-[10px] uppercase tracking-widest font-bold">${escapeHtml(proj.developer || 'Developer').toUpperCase()} · ${selectedUnit ? 'UNIT' : 'PROJECT'} SPECIFICATIONS</span><h2 class="text-2xl sm:text-3xl font-bold uppercase mt-1">${escapeHtml(proj.title)}${selectedUnit ? ` · ${escapeHtml(selectedUnit.type)}` : ''}</h2><p class="text-xs mt-1">${escapeHtml(proj.township)}</p></div>
                     </div>
@@ -5917,6 +5965,17 @@ if (Array.isArray(rawImg)) {
             showToast('Inquiry request sent. This site cannot confirm that the record was saved.', 'info');
         }
 
+        function renderDeveloperCover(project, withId = false) {
+            const id = safeDomId(project.id);
+            const title = String(project.title || 'Developer project');
+            const image = project.image ? resolveDriveImageUrl(project.image) : '';
+            const usable = image && image !== FALLBACK_PROPERTY_IMAGE;
+            const placeholder = '<div class="absolute inset-0 flex items-center justify-center px-5 text-center text-xs font-semibold uppercase tracking-wide text-white bg-neutral-900">Project image not available</div>';
+            if (!usable) return placeholder;
+            const caption = developerCoverCaptions[id];
+            return `<img ${withId ? `id="img-proj-${id}"` : ''} src="${escapeHtml(image)}" alt="${escapeHtml(title + (caption ? ' - ' + caption : ''))}" class="w-full h-full object-cover" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden class="absolute inset-0 bg-neutral-900 text-white text-center pt-16 text-xs uppercase tracking-wide">Project image not available</div>${caption ? `<span class="absolute z-10 top-2 right-2 rounded bg-black/80 px-2 py-1 text-[10px] font-medium text-white">${escapeHtml(caption)}</span>` : ''}`;
+        }
+
         function filterDeveloperProjects(brand = "ALL") {
             const grid = document.getElementById('dev-projects-grid');
             if (!grid) return;
@@ -5931,7 +5990,7 @@ if (Array.isArray(rawImg)) {
             grid.innerHTML = filtered.map(p => `
                 <article class="bg-white border-2 border-black overflow-hidden">
                     <div class="relative h-56 bg-neutral-900 overflow-hidden">
-                        <img id="img-proj-${safeDomId(p.id)}" src="${escapeHtml(resolveDriveImageUrl(p.image))}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover">
+                        ${renderDeveloperCover(p, true)}
                         <div id="wm-proj-${safeDomId(p.id)}" class="watermark-container"></div>
                     </div>
                     <div class="p-5 space-y-4">
