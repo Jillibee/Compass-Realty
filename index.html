@@ -6350,11 +6350,15 @@ if (Array.isArray(rawImg)) {
                             <p class="text-[10px] font-bold uppercase tracking-widest">${escapeHtml(proj.developer || 'Developer')} · Unit specifications</p>
                             <h2 class="text-2xl sm:text-3xl font-bold uppercase mt-2">${escapeHtml(proj.title)} · ${escapeHtml(selectedUnit.type)}</h2>
                             <p class="text-xs text-neutral-200 mt-2">${escapeHtml(proj.township)}</p>
-                        </header>` : `<div class="relative h-56 sm:h-72 bg-neutral-900 overflow-hidden">
-                        ${renderDeveloperCover(proj)}
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
-                        <div class="absolute bottom-5 left-5 right-5 text-white"><span class="text-[10px] uppercase tracking-widest font-bold">${escapeHtml(proj.developer || 'Developer').toUpperCase()} · PROJECT SPECIFICATIONS</span><h2 class="text-2xl sm:text-3xl font-bold uppercase mt-1">${escapeHtml(proj.title)}</h2><p class="text-xs mt-1">${escapeHtml(proj.township)}</p></div>
-                    </div>`}
+                        </header>` : `<header class="border border-neutral-200 bg-white">
+                        <div class="relative h-56 sm:h-72 bg-neutral-900 overflow-hidden">${renderDeveloperCover(proj)}</div>
+                        <div class="p-5 sm:p-8">
+                            <p class="text-[10px] uppercase tracking-widest font-bold text-brand-brown">${escapeHtml(proj.developer || 'Developer')} · Project specifications</p>
+                            <h2 class="text-2xl sm:text-3xl font-bold uppercase mt-1">${escapeHtml(proj.title)}</h2>
+                            <p class="text-xs text-neutral-600 mt-1">${escapeHtml(proj.township)}</p>
+                            ${renderDeveloperCoverCaption(proj)}
+                        </div>
+                    </header>`}
                     ${selectedUnit ? renderDeveloperUnitMedia(proj, selectedUnit) : `<div class="grid sm:grid-cols-3 gap-3">
                         <div class="border border-neutral-200 p-4"><span class="text-[9px] uppercase text-neutral-500 font-bold">Project Overview</span><p class="text-sm mt-2 leading-relaxed">${escapeHtml(proj.description || 'Contact Compass Realty for project details.')}</p></div>
                         <div class="border border-neutral-200 p-4"><span class="text-[9px] uppercase text-neutral-500 font-bold">Turnover</span><p class="text-sm mt-2">${escapeHtml(proj.turnover || 'Ask Compass Realty for the current schedule.')}</p></div>
@@ -6415,7 +6419,12 @@ if (Array.isArray(rawImg)) {
             const placeholder = '<div class="absolute inset-0 flex items-center justify-center px-5 text-center text-xs font-semibold uppercase tracking-wide text-white bg-neutral-900">Project image not available</div>';
             if (!usable) return placeholder;
             const caption = developerCoverCaptions[id];
-            return `<img ${withId ? `id="img-proj-${id}"` : ''} src="${escapeHtml(image)}" alt="${escapeHtml(title + (caption ? ' - ' + caption : ''))}" class="w-full h-full object-cover" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden class="absolute inset-0 bg-neutral-900 text-white text-center pt-16 text-xs uppercase tracking-wide">Project image not available</div>${caption ? `<span class="absolute z-10 top-2 right-2 rounded bg-black/80 px-2 py-1 text-[10px] font-medium text-white">${escapeHtml(caption)}</span>` : ''}`;
+            return `<img ${withId ? `id="img-proj-${id}"` : ''} src="${escapeHtml(image)}" alt="${escapeHtml(title + (caption ? ' - ' + caption : ''))}" class="w-full h-full object-cover" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden class="absolute inset-0 bg-neutral-900 text-white text-center pt-16 text-xs uppercase tracking-wide">Project image not available</div>`;
+        }
+
+        function renderDeveloperCoverCaption(project) {
+            const caption = developerCoverCaptions[safeDomId(project.id)];
+            return caption ? `<p class="text-xs text-neutral-600 mt-2">${escapeHtml(caption)}</p>` : '';
         }
 
         function filterDeveloperProjects(brand = "ALL") {
@@ -6433,13 +6442,13 @@ if (Array.isArray(rawImg)) {
                 <article class="bg-white border-2 border-black overflow-hidden">
                     <div class="relative h-56 bg-neutral-900 overflow-hidden">
                         ${renderDeveloperCover(p, true)}
-                        <div id="wm-proj-${safeDomId(p.id)}" class="watermark-container"></div>
                     </div>
                     <div class="p-5 space-y-4">
                         <div>
                             <span class="text-[10px] text-brand-brown uppercase font-bold">${escapeHtml(p.developer)}</span>
                             <h3 class="text-lg font-bold uppercase">${escapeHtml(p.title)}</h3>
                             <p class="text-xs text-neutral-600">${escapeHtml(p.township)}</p>
+                            ${renderDeveloperCoverCaption(p)}
                             <p class="text-xs text-neutral-700 leading-relaxed mt-3">${escapeHtml(p.description || '')}</p>
                         </div>
                         <div class="flex gap-2">
@@ -6464,12 +6473,6 @@ if (Array.isArray(rawImg)) {
                 </article>
             `).join('');
 
-            filtered.forEach(p => {
-                setTimeout(() => {
-                    const imgEl = document.getElementById(`img-proj-${safeDomId(p.id)}`);
-                    if (imgEl) applyWatermarkToContainer(`wm-proj-${safeDomId(p.id)}`, imgEl);
-                }, 10);
-            });
         }
     </script>
 </body>
