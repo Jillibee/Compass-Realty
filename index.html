@@ -303,7 +303,6 @@
                             <a href="#" onclick="showMainApp(); filterProperties('Sale', 'LOTS'); return false;" class="block px-4 py-3 text-xs tracking-wider uppercase text-black hover:bg-brand-brown hover:text-white border-b border-neutral-200">VACANT LOTS</a>
                             <a href="#" onclick="showMainApp(); filterProperties('Sale', 'COMMERCIAL'); return false;" class="block px-4 py-3 text-xs tracking-wider uppercase text-black hover:bg-brand-brown hover:text-white border-b border-neutral-200">COMMERCIAL</a>
                             <a href="#" onclick="showMainApp(); filterProperties('Sale & Rent', 'ALL'); return false;" class="block px-4 py-3 text-xs tracking-wider uppercase text-brand-brown hover:bg-brand-brown hover:text-white font-bold border-b border-neutral-200">FOR SALE & LEASE (DUAL)</a>
-                            <a href="#" onclick="showMainApp(); filterProperties('Sold', 'ALL'); return false;" class="block px-4 py-3 text-xs tracking-wider uppercase text-red-700 hover:bg-red-700 hover:text-white font-bold">SOLD PORTFOLIO</a>
                         </div>
                     </div>
 
@@ -342,7 +341,6 @@
                 <button onclick="showDeveloperPortalView(); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-semibold uppercase tracking-wider text-brand-brown font-bold hover:bg-neutral-100">DEVELOPERS PORTAL</button>
                 <button onclick="showMainApp(); filterProperties('Sale', 'ALL'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-semibold uppercase tracking-wider text-black hover:bg-neutral-100">FOR SALE</button>
                 <button onclick="showMainApp(); filterProperties('Rent', 'ALL'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-semibold uppercase tracking-wider text-black hover:bg-neutral-100">FOR LEASE</button>
-                <button onclick="showMainApp(); filterProperties('Sold', 'ALL'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-semibold uppercase tracking-wider text-red-700 font-bold hover:bg-neutral-100">SOLD PROPERTIES</button>
                 <div class="border-t border-neutral-200 pt-2">
                     <button onclick="openEnlistModal(); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold text-brand-brown uppercase">ENLIST MY PROPERTY</button>
                 </div>
@@ -379,7 +377,6 @@
                                 <option value="Sale">FOR SALE</option>
                                 <option value="Rent">FOR LEASE</option>
                                 <option value="Sale & Rent">FOR SALE & LEASE (DUAL)</option>
-                                <option value="Sold">SOLD / CLOSED</option>
                             </select>
                         </div>
 
@@ -1002,7 +999,6 @@
                         <li><a href="#" onclick="showDeveloperPortalView(); return false;" class="text-white hover:text-brand-brown font-semibold">&bull; Developer Projects</a></li>
                         <li><a href="#" onclick="showMainApp(); filterProperties('Sale', 'ALL'); return false;" class="hover:text-white">&bull; Luxury Condominiums</a></li>
                         <li><a href="#" onclick="showMainApp(); filterProperties('Sale', 'HOUSE AND LOTS'); return false;" class="hover:text-white">&bull; Ayala Alabang Village Mansions</a></li>
-                        <li><a href="#" onclick="showMainApp(); filterProperties('Sold', 'ALL'); return false;" class="hover:text-white">&bull; Closed / Sold Transactions</a></li>
                     </ul>
                 </div>
                 <div>
@@ -1161,7 +1157,7 @@
             if (!val) return "Sale";
             let s = String(val).toLowerCase().trim();
             if ((s.includes('sale') && s.includes('rent')) || s.includes('dual')) return "Sale & Rent";
-            if (s === 'sold') return "Sold";
+            if (/^(sold|closed)(?:\b|$)/.test(s)) return "Sold";
             if (s.includes('rent') || s.includes('lease')) return "Rent";
             if (s.includes('sale')) return "Sale";
             return "Sale";
@@ -4415,7 +4411,7 @@ if (Array.isArray(rawImg)) {
 
             if (listingId) {
                 const listing = properties.find(item => String(item.id) === String(listingId));
-                if (listing) {
+                if (isPublicListing(listing)) {
                     showMainApp();
                     openPropertyModal(listing.id);
                 }
@@ -4501,7 +4497,7 @@ if (Array.isArray(rawImg)) {
         // LIGHTBOX TRIGGER HELPER
         function openListingLightbox(propId, startIndex = 0) {
             const prop = properties.find(p => String(p.id) === String(propId));
-            if (!prop) return;
+            if (!isPublicListing(prop)) return;
             const imgs = (prop.images && prop.images.length > 0) ? prop.images : [];
             openLightboxStudio(prop.title, imgs, startIndex);
         }
@@ -4661,7 +4657,7 @@ if (Array.isArray(rawImg)) {
 
         function navigateCardCarousel(propId, dir) {
             const prop = properties.find(p => String(p.id) === String(propId));
-            if (!prop) return;
+            if (!isPublicListing(prop)) return;
             const rawImages = (prop.images && prop.images.length > 0) ? prop.images : ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"];
             const resolved = rawImages.map(resolveDriveImageUrl);
             if (resolved.length <= 1) return;
@@ -4674,6 +4670,10 @@ if (Array.isArray(rawImg)) {
         }
 
         // RENDERING & FILTER ENGINE
+        function isPublicListing(item) {
+            return Boolean(item) && normalizeStatus(item.status) !== 'Sold';
+        }
+
         function isStatusMatch(itemStatus, filterStatus) {
             if (!filterStatus || filterStatus === 'ALL') return true;
             const cleanItem = normalizeStatus(itemStatus).toLowerCase();
@@ -4696,9 +4696,10 @@ if (Array.isArray(rawImg)) {
                 properties = DEFAULT_PROPERTIES.map(sanitizeListingRecord);
             }
 
+            const publicListings = properties.filter(isPublicListing);
             let filtered = [];
             try {
-                filtered = properties.filter(item => {
+                filtered = publicListings.filter(item => {
                     if (!isStatusMatch(item.status, currentFilters.status)) return false;
 
                     if (currentFilters.category !== 'ALL') {
@@ -4722,7 +4723,7 @@ if (Array.isArray(rawImg)) {
                     return true;
                 });
             } catch(e) {
-                filtered = properties;
+                filtered = publicListings;
             }
 
             if (filtered.length === 0) {
@@ -4740,7 +4741,7 @@ if (Array.isArray(rawImg)) {
         // VIEW DETAILS & INQUIRY MODAL
         function openPropertyModal(id) {
             const prop = properties.find(p => String(p.id) === String(id));
-            if (!prop) return;
+            if (!isPublicListing(prop)) return;
             const propKey = safeDomId(prop.id);
             if (!propKey) return;
 
@@ -4849,7 +4850,7 @@ if (Array.isArray(rawImg)) {
 
         function navigateModalCarousel(propId, dir) {
             const prop = properties.find(p => String(p.id) === String(propId));
-            if (!prop) return;
+            if (!isPublicListing(prop)) return;
             const images = (prop.images && prop.images.length > 0) ? prop.images.map(resolveDriveImageUrl) : [];
             if (images.length <= 1) return;
 
@@ -4875,7 +4876,7 @@ if (Array.isArray(rawImg)) {
 
         function setModalCarouselIndex(propId, idx) {
             const prop = properties.find(p => String(p.id) === String(propId));
-            if (!prop) return;
+            if (!isPublicListing(prop)) return;
             const images = (prop.images || []).map(resolveDriveImageUrl);
             if (!images[idx]) return;
 
