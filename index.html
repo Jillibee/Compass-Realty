@@ -3688,7 +3688,7 @@ if (Array.isArray(rawImg)) {
                     "developer": "PHirst Park Homes",
                     "title": "PHirst Magalang",
                     "township": "Magalang, Pampanga",
-                    "image": "https://phirstparkhomesph.com/wp-content/uploads/2025/09/TRACK-LANE-Jogging-Lane-7.jpeg",
+                    "image": "assets/developer-covers/dev-192_phirst-magalang.webp",
                     "description": "Current PHirst Park Homes community in Magalang, Pampanga. Contact Compass Realty for current model availability and pricing.",
                     "turnover": "Confirm current availability with the developer.",
                     "units": [
@@ -6298,7 +6298,9 @@ if (Array.isArray(rawImg)) {
             const placeholder = '<div class="absolute inset-0 flex items-center justify-center px-5 text-center text-xs font-semibold uppercase tracking-wide text-white bg-neutral-900">Project image not available</div>';
             if (!usable) return placeholder;
             const caption = developerCoverCaptions[id];
-            return `<img ${withId ? `id="img-proj-${id}"` : ''} src="${escapeHtml(image)}" alt="${escapeHtml(title + (caption ? ' - ' + caption : ''))}" class="w-full h-full object-cover" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden class="absolute inset-0 bg-neutral-900 text-white text-center pt-16 text-xs uppercase tracking-wide">Project image not available</div>`;
+            // Preserve the developer-supplied photo; adjust only its presentation.
+            const tone = id === 'DEV-192' ? ' style="filter:brightness(1.27) saturate(1.22)"' : '';
+            return `<img${tone} ${withId ? `id="img-proj-${id}"` : ''} src="${escapeHtml(image)}" alt="${escapeHtml(title + (caption ? ' - ' + caption : ''))}" class="w-full h-full object-cover" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden class="absolute inset-0 bg-neutral-900 text-white text-center pt-16 text-xs uppercase tracking-wide">Project image not available</div>`;
         }
 
         function renderDeveloperCoverCaption(project) {
