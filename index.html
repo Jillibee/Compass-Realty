@@ -542,7 +542,7 @@
                             <option value="smdc">SMDC</option>
                             <option value="megaworld">Megaworld</option>
                             <option value="landco">Landco</option>
-                            <option value="cathay-land">Cathay Land Inc</option>
+                            <option value="cebu-landmasters">Cebu Landmasters</option>
                             <option value="century-properties">Century Properties</option>
                             <option value="phirst-park-homes">PHirst Park Homes</option>
                         </select>
@@ -3605,12 +3605,12 @@ if (Array.isArray(rawImg)) {
                     ]
           },
           {
-                    "devSlug": "cathay-land",
-                    "developer": "Cathay Land Inc",
-                    "title": "Wave",
-                    "township": "Confirm location with Cathay Land",
-                    "image": "",
-                    "description": "Project details could not be verified for this developer; confirm the project name, location and current listing details with Compass Realty.",
+                    "devSlug": "cebu-landmasters",
+                    "developer": "Cebu Landmasters",
+                    "title": "The Wave Towers",
+                    "township": "Cebu IT Park, Cebu City",
+                    "image": "assets/developer-covers/dev-183_the-wave-towers.webp",
+                    "description": "A Japanese-inspired residential development by Cebu Landmasters in partnership with NTT UD Asia. Nagomi Tower is the first tower.",
                     "turnover": "Confirm current availability with the developer.",
                     "units": [
                               {
@@ -3624,12 +3624,12 @@ if (Array.isArray(rawImg)) {
                     ]
           },
           {
-                    "devSlug": "cathay-land",
-                    "developer": "Cathay Land Inc",
-                    "title": "Mira Costa",
-                    "township": "Confirm location with Cathay Land",
-                    "image": "",
-                    "description": "Project details could not be verified for this developer; confirm the project name, location and current listing details with Compass Realty.",
+                    "devSlug": "cebu-landmasters",
+                    "developer": "Cebu Landmasters",
+                    "title": "Costa Mira Beachtown Mactan",
+                    "township": "Barangay Subabasbas, Lapu-Lapu City, Mactan, Cebu",
+                    "image": "assets/developer-covers/dev-184_costa-mira-mactan.webp",
+                    "description": "A beachfront residential community by Cebu Landmasters in Mactan. Confirm the tower, available units and turnover schedule with Compass Realty.",
                     "turnover": "Confirm current availability with the developer.",
                     "units": [
                               {
@@ -4418,6 +4418,8 @@ if (Array.isArray(rawImg)) {
             "DEV-187": "assets/developer-covers/dev-187_nuliv-townvillas-at-acqua.webp",
         };
         const developerCoverCaptions = {
+            "DEV-183": "Nagomi Tower · artist’s perspective",
+            "DEV-184": "Beachfront development · artist’s perspective",
             "DEV-197": "Representative model home",
             "DEV-198": "Representative model home",
             "DEV-204": "Representative model home",
@@ -6418,7 +6420,7 @@ if (Array.isArray(rawImg)) {
                 filtered = filtered.filter(p => p.devSlug === brand || String(p.developer || '').toLowerCase().includes(brand.toLowerCase()));
             }
 
-            const showUnitTypes = brand === 'arthaland' || brand === 'ayala-land' || brand === 'shang-properties' || brand === 'rockwell' || brand === 'ortigas-land' || brand === 'rhk-land' || brand === 'robinsons-land' || brand === 'filinvest-land' || brand === 'greenfield' || brand === 'federal-land' || brand === 'sm-signature' || brand === 'smdc' || brand === 'megaworld' || brand === 'landco' || brand === 'cathay-land' || brand === 'century-properties' || brand === 'phirst-park-homes';
+            const showUnitTypes = brand === 'arthaland' || brand === 'ayala-land' || brand === 'shang-properties' || brand === 'rockwell' || brand === 'ortigas-land' || brand === 'rhk-land' || brand === 'robinsons-land' || brand === 'filinvest-land' || brand === 'greenfield' || brand === 'federal-land' || brand === 'sm-signature' || brand === 'smdc' || brand === 'megaworld' || brand === 'landco' || brand === 'cebu-landmasters' || brand === 'century-properties' || brand === 'phirst-park-homes';
             document.getElementById('dev-projects-count').textContent = `${filtered.length} PROJECTS`;
             grid.innerHTML = filtered.map(p => `
                 <article class="bg-white border-2 border-black overflow-hidden">
