@@ -2,14 +2,11 @@ Listing ID,Project,Local asset,Public project source
 DEV-102,Eluria,assets/developer-covers/dev-102_eluria.webp,https://arthaland.com/eluria
 DEV-104,Lucima,assets/developer-covers/dev-104_lucima.webp,https://arthaland.com/properties/lucima
 DEV-111,Enara,assets/developer-covers/dev-111_enara.webp,https://www.ayalalandpremier.com/properties/enara
-DEV-112,Vertis Residences,assets/developer-covers/dev-112_vertis-residences.webp,https://mabuhayproperty.com/developers/ayala-land/alveo/vertis-residences
 DEV-116,The Samanean at Paradise Farms,assets/developer-covers/dev-116_the-samanean-at-paradise-farms.webp,https://e-rockwell.com/property/the-samanean-at-paradise-farms/
 DEV-117,Lauan Ridges by Rockwell,assets/developer-covers/dev-117_lauan-ridges-by-rockwell.webp,https://e-rockwell.com/property/lauan-ridges-by-rockwell/
 DEV-118,Lincoln at IPI Center,assets/developer-covers/dev-118_lincoln-artist-perspective.webp,https://e-rockwell.com/wp-content/uploads/2024/09/Rockwell_IPI_Brochure.pdf#page=7
 DEV-119,Residences at The Galleon,assets/developer-covers/dev-119_residences-at-the-galleon.webp,https://www.ortigas.com.ph/residences/residences-at-the-galleon
-DEV-127,The Levels,assets/developer-covers/dev-127_the-levels.webp,https://filinvestcity.com/the-levels
 DEV-128,Parkway Corporate Center,assets/developer-covers/dev-128_parkway-corporate-center.webp,https://filinvestcity.com/parkway-corporate-center
-DEV-130,The Observatory,assets/developer-covers/dev-130_the-observatory.webp,https://fng.ph/projects/the-observatory/
 DEV-136,Shore 2 Residences,assets/developer-covers/dev-136_shore-2-residences.webp,https://smdc.com/properties/heights/shore-2-residences/
 DEV-152,Cool Suites,assets/developer-covers/dev-152_cool-suites.webp,https://smdc.com/properties/nature/cool-suites/
 DEV-157,South 2 Residences,assets/developer-covers/dev-157_south-2-residences.webp,https://smdc.com/properties/nature/south-2-residences/
@@ -19,7 +16,6 @@ DEV-109,Liv 1-Bedroom,assets/developer-covers/dev-109_liv_1br_official-interior.
 DEV-109,Liv 2-Bedroom,assets/developer-covers/dev-109_liv_2br_official-interior.webp,https://arthaland.com/properties/liv
 DEV-183,The Wave Towers - Nagomi Tower,assets/developer-covers/dev-183_the-wave-towers.webp,https://thewavetowers.ph/
 DEV-184,Costa Mira Beachtown Mactan,assets/developer-covers/dev-184_costa-mira-mactan.webp,https://api.cebulandmasters.com/storage/uploads/page_file/2025-07-11/2024-cli-integrated-report-web-version-spreads_08-39-24-288975.pdf#page=35
-DEV-110,Park East Place,assets/developer-covers/dev-110_park-east-place.webp,https://www.alveoland.com.ph/properties/condos/taguig/park-east-place/
 DEV-132,Yume at Riverpark,assets/developer-covers/dev-132_yume-streetscape.webp,https://fng.ph/news-events/fng-builds-on-partnership/
 DEV-134,The Estate Makati,assets/developer-covers/dev-134_the-estate-makati.webp,https://theestatemakati.com/building/
 DEV-181,The Albany,assets/developer-covers/dev-181_albany-facade.svg,https://www.megaworldglobalcondos.com/the-albany.html
@@ -47,3 +43,14 @@ DEV-210,PHirst General Santos,assets/developer-covers/dev-210_phirst-general-san
 DEV-211,PHirst Bacolod,assets/developer-covers/dev-211_phirst-bacolod-facade.webp,https://www.phirstparkhomes.com/projects/bacolod/
 DEV-204,PHirst Padre Garcia,assets/developer-covers/dev-204_phirst-padre-garcia-facade.webp,https://phirstsights.com.ph/alora-series
 DEV-209,PHirst Iloilo,assets/developer-covers/dev-209_phirst-iloilo-facade.webp,https://www.phirstparkhomes.com/properties/amani-inner/
+DEV-110,Park East Place,assets/developer-covers/dev-110_park-east-place-clean.svg,https://www.alveoland.com.ph/properties/condos/taguig/park-east-place/
+DEV-112,Vertis Residences,assets/developer-covers/dev-112_vertis-residences-clean.svg,https://mabuhayproperty.com/developers/ayala-land/alveo/vertis-residences
+DEV-127,The Levels,assets/developer-covers/dev-127_the-levels-clean.webp,https://filinvestland.com/project/the-levels
+DEV-130,The Observatory,assets/developer-covers/dev-130_the-observatory-clean.svg,https://fng.ph/projects/the-observatory/
+DEV-133,Susana Heights Village,assets/developer-covers/dev-133_susana-heights-village-clean.webp,https://www.smprime.com/company_releases/signature-series-starts-susana-heights-transformation/
+DEV-135,ICE Tower,assets/developer-covers/dev-135_ice-tower-clean.svg,https://smdc.com/properties/heights/ice-tower-residencial-offices/
+DEV-139,Light 2 Residences,assets/developer-covers/dev-139_light-2-residences-clean.svg,https://smdc.com/properties/light-2-residences/
+DEV-141,Air Residences,assets/developer-covers/dev-141_air-residences-clean.svg,https://smdc.com/properties/air-residences/
+DEV-143,Gold City,assets/developer-covers/dev-143_gold-city-clean.svg,https://smdc.com/properties/heights/gold-city/
+DEV-144,Sands Residences,assets/developer-covers/dev-144_sands-residences-clean.svg,https://smdc.com/properties/sands-residences/
+DEV-146,Fame Residences,assets/developer-covers/dev-146_fame-residences-clean.svg,https://smdc.com/properties/fame-residences/
