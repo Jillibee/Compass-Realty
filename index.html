@@ -139,28 +139,6 @@
             transition: background-image 0.5s ease-in-out;
         }
 
-        /* WATERMARK OVERLAY */
-        .watermark-container {
-            position: absolute;
-            bottom: 0.85rem;
-            left: 0.85rem;
-            width: 45%;
-            min-width: 195px;
-            max-width: 360px;
-            pointer-events: none;
-            z-index: 25;
-            transition: all 0.3s ease;
-        }
-        .watermark-container img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
-        }
-        .watermark-light-drop {
-            filter: drop-shadow(0 2px 6px rgba(255,255,255,0.85)) !important;
-        }
-
         /* HERO BANNER SECTION */
         .cr-hero-container {
             max-width: 1200px;
@@ -588,7 +566,6 @@
             <button type="button" onclick="navigateLightbox(-1)" class="absolute left-2 sm:left-4 z-50 bg-black/85 hover:bg-brand-brown text-white w-12 h-12 flex items-center justify-center text-xl border border-neutral-700 shadow-2xl transition-colors">&lang;</button>
             <div class="relative max-h-[70vh] max-w-full flex items-center justify-center overflow-hidden border border-neutral-800 shadow-2xl bg-black">
                 <img id="lightbox-main-img" src="" class="max-h-[70vh] max-w-full object-contain">
-                <div id="lightbox-watermark" class="watermark-container"></div>
             </div>
             <button type="button" onclick="navigateLightbox(1)" class="absolute right-2 sm:right-4 z-50 bg-black/85 hover:bg-brand-brown text-white w-12 h-12 flex items-center justify-center text-xl border border-neutral-700 shadow-2xl transition-colors">&rang;</button>
         </div>
@@ -1180,91 +1157,6 @@
             document.querySelectorAll('[id^="dual-menu-"]').forEach(menu => menu.classList.add('hidden'));
         });
 
-        // WATERMARK SVG
-        const WATERMARK_WHITE_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 130" width="1000" height="130">
-                <g fill="#FFFFFF">
-                    <path d="M 65 0 C 29.1 0 0 29.1 0 65 C 0 100.9 29.1 130 65 130 C 95.8 130 121.7 108.6 128.3 80 L 114.2 80 C 108 101.2 88.3 117 65 117 C 36.3 117 13 93.7 13 65 C 13 36.3 36.3 13 65 13 C 88.3 13 108 28.8 114.2 50 L 128.3 50 C 121.7 21.4 95.8 0 65 0 Z"/>
-                    <polygon points="45,80 95,35 75,55"/>
-                    <text x="160" y="93" font-family="'Montserrat', sans-serif" font-weight="700" font-size="82" letter-spacing="3" fill="#FFFFFF">COMPASS REALTY</text>
-                </g>
-            </svg>
-        `);
-
-        const WATERMARK_BLACK_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 130" width="1000" height="130">
-                <g fill="#000000">
-                    <path d="M 65 0 C 29.1 0 0 29.1 0 65 C 0 100.9 29.1 130 65 130 C 95.8 130 121.7 108.6 128.3 80 L 114.2 80 C 108 101.2 88.3 117 65 117 C 36.3 117 13 93.7 13 65 C 13 36.3 36.3 13 65 13 C 88.3 13 108 28.8 114.2 50 L 128.3 50 C 121.7 21.4 95.8 0 65 0 Z"/>
-                    <polygon points="45,80 95,35 75,55"/>
-                    <text x="160" y="93" font-family="'Montserrat', sans-serif" font-weight="700" font-size="82" letter-spacing="3" fill="#000000">COMPASS REALTY</text>
-                </g>
-            </svg>
-        `);
-
-        const imageLuminanceCache = {};
-
-        function detectImageCornerBrightness(imgElement, callback) {
-            const src = imgElement.src || imgElement.currentSrc;
-            if (imageLuminanceCache[src]) {
-                callback(imageLuminanceCache[src]);
-                return;
-            }
-
-            const offCanvas = document.createElement('canvas');
-            const ctx = offCanvas.getContext('2d');
-            const img = new Image();
-            img.crossOrigin = "Anonymous";
-
-            img.onload = function() {
-                try {
-                    offCanvas.width = 64;
-                    offCanvas.height = 64;
-                    ctx.drawImage(img, 0, 0, 64, 64);
-                    const sampleWidth = Math.floor(64 * 0.45);
-                    const sampleHeight = Math.floor(64 * 0.30);
-                    const sampleY = 64 - sampleHeight;
-                    const imgData = ctx.getImageData(0, sampleY, sampleWidth, sampleHeight);
-                    const data = imgData.data;
-
-                    let totalLuminance = 0;
-                    let count = 0;
-                    for (let i = 0; i < data.length; i += 4) {
-                        const r = data[i];
-                        const g = data[i+1];
-                        const b = data[i+2];
-                        const lum = (0.299 * r) + (0.587 * g) + (0.114 * b);
-                        totalLuminance += lum;
-                        count++;
-                    }
-
-                    const avgLuminance = totalLuminance / (count || 1);
-                    const isDark = avgLuminance < 135;
-                    const result = isDark ? 'dark' : 'light';
-                    imageLuminanceCache[src] = result;
-                    callback(result);
-                } catch (err) {
-                    callback('dark');
-                }
-            };
-
-            img.onerror = function() {
-                callback('dark');
-            };
-
-            img.src = src;
-        }
-
-        function applyWatermarkToContainer(containerId, imgElement) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-
-            detectImageCornerBrightness(imgElement, function(brightness) {
-                const logoSrc = brightness === 'dark' ? WATERMARK_WHITE_SVG : WATERMARK_BLACK_SVG;
-                const shadowClass = brightness === 'light' ? 'watermark-light-drop' : '';
-                container.innerHTML = `<img src="${logoSrc}" class="${shadowClass}" alt="Compass Realty Watermark">`;
-            });
-        }
-
         function normalizeStatus(val) {
             if (!val) return "Sale";
             let s = String(val).toLowerCase().trim();
@@ -1786,7 +1678,7 @@ if (Array.isArray(rawImg)) {
                 title: 'Lincoln at IPI Center',
                 township: 'Pope John Paul II Avenue, Cebu City',
                 turnover: 'Ask Rockwell for the current turnover schedule',
-                image: 'https://e-rockwell.com/wp-content/uploads/2024/09/Homepage-1440x753-1.png',
+                image: 'assets/developer-covers/dev-118_lincoln-artist-perspective.webp',
                 description: 'Rockwell’s 53-storey residential tower within the 3.6-hectare IPI Center mixed-use community in Cebu. Rockwell publishes an overall project price range of PHP 11.1M–105M; confirm current unit-specific pricing.',
                 units: [
                     { id: 'LIN-01', type: 'Studio', area: '33–35 sqm', priceRange: 'Inquire for current unit pricing', status: 'Ask for current availability', beds: 0, baths: 0 },
@@ -4343,7 +4235,7 @@ if (Array.isArray(rawImg)) {
             'DEV-118': {
                 plans: [],
                 renders: [
-                    { url: 'assets/developer-covers/dev-118_lincoln-at-ipi-center.webp', label: 'Lincoln at IPI Center · official project visual' }
+                    { url: 'assets/developer-covers/dev-118_lincoln-artist-perspective.webp', label: 'Lincoln Tower (right) at IPI Center · artist’s perspective' }
                 ],
                 note: 'Rockwell publishes an overall project price range. Contact Compass Realty to confirm the price and availability of a specific unit.'
             },
@@ -4406,7 +4298,7 @@ if (Array.isArray(rawImg)) {
             "DEV-112": "assets/developer-covers/dev-112_vertis-residences.webp",
             "DEV-116": "assets/developer-covers/dev-116_the-samanean-at-paradise-farms.webp",
             "DEV-117": "assets/developer-covers/dev-117_lauan-ridges-by-rockwell.webp",
-            "DEV-118": "assets/developer-covers/dev-118_lincoln-at-ipi-center.webp",
+            "DEV-118": "assets/developer-covers/dev-118_lincoln-artist-perspective.webp",
             "DEV-119": "assets/developer-covers/dev-119_residences-at-the-galleon.webp",
             "DEV-127": "assets/developer-covers/dev-127_the-levels.webp",
             "DEV-128": "assets/developer-covers/dev-128_parkway-corporate-center.webp",
@@ -4436,7 +4328,7 @@ if (Array.isArray(rawImg)) {
             "DEV-112": "Artist’s perspective",
             "DEV-116": "Artist’s perspective",
             "DEV-117": "Artist’s perspective",
-            "DEV-118": "Artist’s perspective",
+            "DEV-118": "Lincoln Tower (right) · artist’s perspective",
             "DEV-119": "Artist’s perspective",
             "DEV-130": "Artist’s perspective",
             "DEV-133": "Artist’s perspective",
@@ -4709,7 +4601,6 @@ if (Array.isArray(rawImg)) {
             const resolvedImages = images.map(resolveDriveImageUrl);
             cardCarouselIndices[propKey] = cardCarouselIndices[propKey] || 0;
             const currentImgIndex = Math.max(0, Math.min(resolvedImages.length - 1, Number(cardCarouselIndices[propKey]) || 0));
-            const watermarkId = `wm-card-${propKey}`;
             const shareUrl = propertyShareUrl(prop.id);
 
             card.innerHTML = `
@@ -4726,7 +4617,6 @@ if (Array.isArray(rawImg)) {
                             <button type="button" onclick="event.stopPropagation(); navigateCardCarousel('${propKey}', 1);" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-black/80 hover:bg-brand-brown text-white w-8 h-8 flex items-center justify-center text-xs opacity-0 group-hover/img:opacity-100 transition-opacity border border-neutral-700 shadow">&rang;</button>
                         ` : ''}
 
-                        <div id="${watermarkId}" class="watermark-container"></div>
                     </div>
 
                     <div class="p-6 cursor-pointer" onclick="openPropertyModal('${propKey}')">
@@ -4763,11 +4653,6 @@ if (Array.isArray(rawImg)) {
                 </div>
             `;
 
-            setTimeout(() => {
-                const imgEl = card.querySelector(`#img-card-${propKey}`);
-                if (imgEl) applyWatermarkToContainer(watermarkId, imgEl);
-            }, 10);
-
             return card;
         }
 
@@ -4782,7 +4667,6 @@ if (Array.isArray(rawImg)) {
             const imgEl = document.getElementById(`img-card-${propId}`);
             if (imgEl) {
                 imgEl.src = resolved[cardCarouselIndices[propId]];
-                applyWatermarkToContainer(`wm-card-${propId}`, imgEl);
             }
         }
 
@@ -4910,7 +4794,6 @@ if (Array.isArray(rawImg)) {
                                 <i class="fa-solid fa-expand"></i> FULL PHOTO STUDIO
                             </button>
 
-                            <div id="wm-modal-prop" class="watermark-container"></div>
                         </div>
 
                         ${propImages.length > 1 ? `
@@ -4958,10 +4841,6 @@ if (Array.isArray(rawImg)) {
             `;
             document.getElementById('property-modal').classList.remove('hidden');
 
-            setTimeout(() => {
-                const modalImg = document.getElementById('img-modal-prop');
-                if (modalImg) applyWatermarkToContainer('wm-modal-prop', modalImg);
-            }, 15);
         }
         function closePropertyModal() { document.getElementById('property-modal').classList.add('hidden'); }
 
@@ -4976,7 +4855,6 @@ if (Array.isArray(rawImg)) {
             const indEl = document.getElementById('ind-modal-prop');
             if (imgEl) {
                 imgEl.src = images[activeModalCarouselIndex];
-                applyWatermarkToContainer('wm-modal-prop', imgEl);
             }
             if (indEl) indEl.textContent = `IMAGE ${activeModalCarouselIndex + 1} OF ${images.length}`;
 
@@ -5004,7 +4882,6 @@ if (Array.isArray(rawImg)) {
             const indEl = document.getElementById('ind-modal-prop');
             if (imgEl) {
                 imgEl.src = images[idx];
-                applyWatermarkToContainer('wm-modal-prop', imgEl);
             }
             if (indEl) indEl.textContent = `IMAGE ${idx + 1} OF ${images.length}`;
 
@@ -5739,7 +5616,6 @@ if (Array.isArray(rawImg)) {
             const mainImg = document.getElementById('lightbox-main-img');
             mainImg.src = lbImgs[lbIdx];
             document.getElementById('lightbox-counter').textContent = `${lbIdx + 1} / ${lbImgs.length}`;
-            applyWatermarkToContainer('lightbox-watermark', mainImg);
 
             const thumbs = document.getElementById('lightbox-thumbnails').children;
             for (let i = 0; i < thumbs.length; i++) {
